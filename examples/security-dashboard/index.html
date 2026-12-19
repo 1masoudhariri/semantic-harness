@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Application Security Intelligence</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div><h1>Application Security Intelligence</h1><p>Fictional enterprise · Synthetic application and deployment inventory</p></div><div class="live" id="mode">Loading…</div></header>
+<main><section class="source" aria-label="Intelligence source"><div><strong id="source">Intelligence source</strong><div id="sync">Waiting for snapshot</div></div><button id="refresh">Refresh view</button></section>
+<section class="metrics" id="metrics" aria-label="Exposure counts"></section>
+<section><h2>Application exposure</h2><p class="note" id="note"></p><label for="filter">Filter by application, component, deployment or status</label><input id="filter" placeholder="Search inventory…" /><div class="table-wrap"><table><thead><tr><th>Application / deployment</th><th>Environment</th><th>Component</th><th>Layer</th><th>Observed version</th><th>Source assessment</th><th>Matches</th></tr></thead><tbody id="assets"></tbody></table></div></section>
+<section><h2>Matched advisory occurrences</h2><div class="table-wrap"><table><thead><tr><th>Deployment</th><th>Component</th><th>Advisory</th><th>Source summary</th><th>Assessment</th></tr></thead><tbody id="findings"></tbody></table></div></section>
+<section><h2>Remediation review fixtures</h2><p class="note">Hypothetical review scenarios, separate from the inventory. No company patch has been deployed or verified.</p><div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Decision</th><th>Reason</th></tr></thead><tbody id="reviews"></tbody></table></div></section>
+<footer>Prototype for Semantic Harness research · not a production security assessment</footer></main><script src="/app.js"></script></body></html>

@@ -1,0 +1,59 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --no-warnings --input-type=module -e \"import {execFileSync} from 'node:child_process'; import {join} from 'node:path'; import {pathToFileURL} from 'node:url'; const root=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(); await import(pathToFileURL(join(root,'src/middleware/hook.mjs')).href)\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --no-warnings --input-type=module -e \"import {execFileSync} from 'node:child_process'; import {join} from 'node:path'; import {pathToFileURL} from 'node:url'; const root=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(); await import(pathToFileURL(join(root,'src/middleware/hook.mjs')).href)\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --no-warnings --input-type=module -e \"import {execFileSync} from 'node:child_process'; import {join} from 'node:path'; import {pathToFileURL} from 'node:url'; const root=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(); await import(pathToFileURL(join(root,'src/middleware/hook.mjs')).href)\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --no-warnings --input-type=module -e \"import {execFileSync} from 'node:child_process'; import {join} from 'node:path'; import {pathToFileURL} from 'node:url'; const root=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(); await import(pathToFileURL(join(root,'src/middleware/hook.mjs')).href)\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --no-warnings --input-type=module -e \"import {execFileSync} from 'node:child_process'; import {join} from 'node:path'; import {pathToFileURL} from 'node:url'; const root=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(); await import(pathToFileURL(join(root,'src/middleware/hook.mjs')).href)\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

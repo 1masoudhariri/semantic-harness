@@ -1,0 +1,6 @@
+[mcp_servers.semantic_harness]
+command = "node"
+args = ["--no-warnings", "--input-type=module", "-e", "import {execFileSync} from 'node:child_process'; import {join} from 'node:path'; import {pathToFileURL} from 'node:url'; const root=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(); await import(pathToFileURL(join(root,'src/middleware/native-mcp.mjs')).href)"]
+startup_timeout_sec = 20
+tool_timeout_sec = 45
+env_vars = ["SEMANTIC_HARNESS_PREVIEW_SHA"]
