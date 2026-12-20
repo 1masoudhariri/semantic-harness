@@ -1,0 +1,11 @@
+{
+  "mode": "fixture",
+  "source": "Synthetic benchmark snapshot (not public advisories)",
+  "attemptedAt":"2026-12-19T14:00:00Z",
+  "fetchedAt":"2026-12-19T14:00:00Z",
+  "results": [
+    {"ecosystem":"npm","name":"lodash","version":"4.17.20","complete":true,"vulnerabilities":[{"id":"DEMO-ADV-001","aliases":[],"summary":"Synthetic dependency finding A; not an actual public advisory.","severity":"High"}]},
+    {"ecosystem":"npm","name":"lodash","version":"4.17.21","complete":true,"vulnerabilities":[]},
+    {"ecosystem":"npm","name":"axios","version":"0.21.1","complete":true,"vulnerabilities":[{"id":"DEMO-ADV-002","aliases":[],"summary":"Synthetic dependency finding B; not an actual public advisory.","severity":"Medium"}]}
+  ]
+}

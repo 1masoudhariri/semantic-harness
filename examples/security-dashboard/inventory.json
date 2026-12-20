@@ -1,0 +1,15 @@
+{
+  "mode": "synthetic",
+  "organization": "Fictional enterprise",
+  "applications": [
+    {"id":"app-orders","name":"Order Processing","owner":"Commerce Engineering","criticality":"High"},
+    {"id":"app-billing","name":"Billing Services","owner":"Finance Engineering","criticality":"High"},
+    {"id":"app-insights","name":"Internal Reporting","owner":"Analytics Engineering","criticality":"Medium"}
+  ],
+  "deployments": [
+    {"id":"orders-prod","applicationId":"app-orders","environment":"production","release":"2026.12.1","observedAt":"2026-12-19T12:00:00Z","components":[{"ecosystem":"npm","name":"lodash","version":"4.17.20","public":true,"layer":"direct dependency"},{"ecosystem":"npm","name":"axios","version":"0.21.1","public":true,"layer":"HTTP client"}]},
+    {"id":"orders-stage","applicationId":"app-orders","environment":"staging","release":"2026.12.2","observedAt":"2026-12-19T13:00:00Z","components":[{"ecosystem":"npm","name":"lodash","version":"4.17.21","public":true,"layer":"direct dependency"},{"ecosystem":"npm","name":"axios","version":"0.21.1","public":true,"layer":"HTTP client"}]},
+    {"id":"billing-prod","applicationId":"app-billing","environment":"production","release":"2026.12.1","observedAt":"2026-12-19T12:30:00Z","components":[{"ecosystem":"npm","name":"lodash","version":"4.17.20","public":true,"layer":"transitive dependency"}]},
+    {"id":"insights-prod","applicationId":"app-insights","environment":"production","release":"2026.12.0","observedAt":"2026-12-19T11:00:00Z","components":[{"ecosystem":"npm","name":"axios","version":null,"public":true,"layer":"HTTP client"},{"ecosystem":"internal","name":"private-reporting-module","version":"1.0.0","public":false,"layer":"private component"}]}
+  ]
+}

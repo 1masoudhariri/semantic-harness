@@ -1,0 +1,16 @@
+{
+  "name": "semantic-harness",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "description": "Domain-aware agent middleware with a defensive application-exposure reference project.",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "dashboard": "node src/security/server.mjs",
+    "dashboard:live": "node src/security/server.mjs --live",
+    "sync:osv": "node src/security/intelligence.mjs --sync",
+    "semantic:context": "node src/cli.mjs context",
+    "semantic:review": "node src/cli.mjs review"
+  }
+}

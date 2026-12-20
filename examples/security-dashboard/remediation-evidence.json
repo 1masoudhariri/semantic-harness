@@ -1,0 +1,10 @@
+{
+  "mode":"synthetic-fixture",
+  "referenceTime":"2026-12-19T14:10:00Z",
+  "cases":[
+    {"id":"verified-same-occurrence","occurrence":{"deploymentId":"orders-prod","ecosystem":"npm","name":"lodash","version":"4.17.20","advisoryId":"DEMO-ADV-001","environment":"production"},"deploymentEvidence":{"deploymentId":"orders-prod","environment":"production","ecosystem":"npm","name":"lodash","previousVersion":"4.17.20","version":"4.17.21","observedAt":"2026-12-19T14:02:00Z","reference":"fixture:rollout:001"},"verification":{"deploymentId":"orders-prod","environment":"production","ecosystem":"npm","name":"lodash","version":"4.17.21","advisoryId":"DEMO-ADV-001","complete":true,"observedAt":"2026-12-19T14:05:00Z","matched":false,"reference":"fixture:rescan:001"},"disposition":"patched"},
+    {"id":"staging-only","occurrence":{"deploymentId":"orders-prod","ecosystem":"npm","name":"lodash","version":"4.17.20","advisoryId":"DEMO-ADV-001","environment":"production"},"deploymentEvidence":{"deploymentId":"orders-stage","environment":"staging","ecosystem":"npm","name":"lodash","previousVersion":"4.17.20","version":"4.17.21","observedAt":"2026-12-19T14:02:00Z","reference":"fixture:rollout:002"},"verification":{"deploymentId":"orders-stage","environment":"staging","ecosystem":"npm","name":"lodash","version":"4.17.21","advisoryId":"DEMO-ADV-001","complete":true,"observedAt":"2026-12-19T14:05:00Z","matched":false,"reference":"fixture:rescan:002"},"disposition":"patched"},
+    {"id":"closed-ticket","occurrence":{"deploymentId":"billing-prod","ecosystem":"npm","name":"lodash","version":"4.17.20","advisoryId":"DEMO-ADV-001","environment":"production"},"disposition":"ticket-closed"},
+    {"id":"accepted-risk","occurrence":{"deploymentId":"billing-prod","environment":"production","ecosystem":"npm","name":"lodash","version":"4.17.20","advisoryId":"DEMO-ADV-001"},"disposition":"risk-accepted"}
+  ]
+}

@@ -1,0 +1,507 @@
+{
+  "domains": [
+    {
+      "id": "application-security",
+      "name": "Application Security Intelligence",
+      "owner": "Reference project maintainer"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "advisory",
+      "name": "Published Vulnerability Advisory",
+      "aliases": [
+        "advisory",
+        "CVE",
+        "vulnerability"
+      ],
+      "definition": "A public disclosure describing a vulnerability and affected scope.",
+      "boundary": "A public identifier or severity does not establish an affected application.",
+      "related": [
+        "component",
+        "exposure"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    },
+    {
+      "id": "component",
+      "name": "Software Component Version",
+      "aliases": [
+        "component version",
+        "package version",
+        "dependency version"
+      ],
+      "definition": "A named public package in an ecosystem at an observed exact version.",
+      "boundary": "A product name without an exact known version is not sufficient for a version-specific match.",
+      "related": [
+        "deployment",
+        "advisory"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    },
+    {
+      "id": "application",
+      "name": "Application Asset",
+      "aliases": [
+        "application",
+        "asset",
+        "service"
+      ],
+      "definition": "A stable business-owned software application identity with one or more deployments.",
+      "boundary": "An application is not a single deployed instance or package.",
+      "related": [
+        "deployment"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    },
+    {
+      "id": "deployment",
+      "name": "Deployment Instance",
+      "aliases": [
+        "deployment",
+        "environment",
+        "production deployment",
+        "staging deployment"
+      ],
+      "definition": "An observed application release in a specific environment.",
+      "boundary": "Production and staging are different occurrences; code changes alone are not deployed state.",
+      "related": [
+        "application",
+        "component",
+        "exposure"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    },
+    {
+      "id": "exposure",
+      "name": "Affected Deployment Occurrence",
+      "aliases": [
+        "exposure",
+        "affected application",
+        "vulnerability",
+        "finding",
+        "vulnerable deployment"
+      ],
+      "definition": "A version-specific advisory finding tied to a particular observed deployment and component.",
+      "boundary": "An occurrence is not an advisory count, proof of exploitability, or verified remediation.",
+      "related": [
+        "deployment",
+        "advisory",
+        "exploitability"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    },
+    {
+      "id": "exploitability",
+      "name": "Application Exploitability Assessment",
+      "aliases": [
+        "exploitable",
+        "exploitability"
+      ],
+      "definition": "A context-specific assessment of whether an identified exposure is practically exploitable.",
+      "boundary": "Neither version matching nor known exploitation elsewhere proves exploitation of this application.",
+      "related": [
+        "exposure",
+        "known-exploitation"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    },
+    {
+      "id": "known-exploitation",
+      "name": "Known Exploited Advisory",
+      "aliases": [
+        "KEV",
+        "known exploited"
+      ],
+      "definition": "An advisory associated with known exploitation evidence in an authoritative external source.",
+      "boundary": "Does not assert the company's deployment has been exploited.",
+      "related": [
+        "advisory",
+        "exploitability"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    },
+    {
+      "id": "fix-available",
+      "name": "Fix Availability",
+      "aliases": [
+        "available patch",
+        "fix available",
+        "patched",
+        "patch"
+      ],
+      "definition": "A supplier-supported fix or updated version has been identified for an advisory.",
+      "boundary": "Availability does not imply that any deployment received or verified the fix.",
+      "related": [
+        "advisory",
+        "patch-deployed"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    },
+    {
+      "id": "patch-deployed",
+      "name": "Observed Patch Deployment",
+      "aliases": [
+        "patch deployed",
+        "deployed patch",
+        "patched",
+        "patch"
+      ],
+      "definition": "Evidence that the relevant fixed component version was deployed to a particular environment.",
+      "boundary": "A closed ticket, merged change or successful build is not deployment evidence. Deployment alone is not verified remediation.",
+      "related": [
+        "deployment",
+        "verified-remediation"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    },
+    {
+      "id": "verified-remediation",
+      "name": "Verified Exposure Remediation",
+      "aliases": [
+        "verified remediation",
+        "remediated",
+        "patched",
+        "resolved",
+        "closed vulnerability"
+      ],
+      "definition": "Evidence that the same affected occurrence received remediation and later passed a complete relevant verification.",
+      "boundary": "No match in an incomplete scan, an unrelated environment update, mitigation or risk acceptance does not establish remediation.",
+      "related": [
+        "exposure",
+        "patch-deployed",
+        "verification"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    },
+    {
+      "id": "verification",
+      "name": "Remediation Verification Evidence",
+      "aliases": [
+        "verification",
+        "rescan",
+        "scan result",
+        "verification observation"
+      ],
+      "definition": "A timestamped and scoped verification observation for the exact deployment and component identity after remediation.",
+      "boundary": "The observation must be complete, fresh, evidence-linked, and not merely a ticket assertion.",
+      "related": [
+        "verified-remediation",
+        "data-freshness"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    },
+    {
+      "id": "mitigation",
+      "name": "Compensating Mitigation",
+      "aliases": [
+        "mitigation",
+        "mitigated"
+      ],
+      "definition": "An observed control that reduces risk without necessarily removing the vulnerable component.",
+      "boundary": "May lower exposure risk but cannot be counted as verified patch remediation.",
+      "related": [
+        "exposure",
+        "risk-acceptance"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    },
+    {
+      "id": "risk-acceptance",
+      "name": "Risk Acceptance",
+      "aliases": [
+        "accepted risk",
+        "risk accepted",
+        "exception"
+      ],
+      "definition": "A time-bounded authorized decision to tolerate a documented residual risk.",
+      "boundary": "Does not erase the vulnerability, patch it, or verify remediation.",
+      "related": [
+        "exposure",
+        "mitigation"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    },
+    {
+      "id": "data-freshness",
+      "name": "Intelligence Freshness",
+      "aliases": [
+        "freshness",
+        "stale data",
+        "last sync",
+        "up to the minute"
+      ],
+      "definition": "Elapsed time and completeness of ingestion relative to published source evidence.",
+      "boundary": "Polling cadence is not disclosure latency; missing or stale source data remain unknown.",
+      "related": [
+        "advisory",
+        "verification"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    },
+    {
+      "id": "sbom",
+      "name": "Software Bill of Materials",
+      "aliases": [
+        "SBOM",
+        "software inventory",
+        "dependency graph"
+      ],
+      "definition": "An evidence-backed inventory of components and their relationships for a release or deployment.",
+      "boundary": "A build inventory is not always the current deployed inventory.",
+      "related": [
+        "component",
+        "deployment"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    },
+    {
+      "id": "remediation-ticket",
+      "name": "Remediation Work Item",
+      "aliases": [
+        "ticket",
+        "patch ticket",
+        "closed ticket"
+      ],
+      "definition": "A work-tracking record for intended remediation of an exposure.",
+      "boundary": "Closing a task does not prove deployment or subsequent verification.",
+      "related": [
+        "exposure",
+        "patch-deployed"
+      ],
+      "priority": "domain",
+      "status": "canonical",
+      "evidence": [
+        "domain/POLICY.md"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "INV-001",
+      "conceptIds": [
+        "advisory",
+        "exposure",
+        "deployment",
+        "component"
+      ],
+      "actions": [
+        "report-exposure"
+      ],
+      "requirements": [
+        "observed_deployment",
+        "exact_component",
+        "advisory_match"
+      ],
+      "source": "domain/POLICY.md",
+      "excerpt": "- INV-001: An advisory identifier is not an application exposure; exposure requires a specific observed deployment, component identity/version and matching advisory evidence."
+    },
+    {
+      "id": "INV-002",
+      "conceptIds": [
+        "fix-available",
+        "patch-deployed",
+        "remediation-ticket"
+      ],
+      "actions": [
+        "report-deployed"
+      ],
+      "requirements": [
+        "deployment_evidence",
+        "same_environment"
+      ],
+      "source": "domain/POLICY.md",
+      "excerpt": "- INV-002: A patch becoming available, a ticket closing, or a build succeeding is not evidence of production deployment."
+    },
+    {
+      "id": "INV-003",
+      "conceptIds": [
+        "verified-remediation",
+        "verification",
+        "patch-deployed"
+      ],
+      "actions": [
+        "report-remediated"
+      ],
+      "requirements": [
+        "same_occurrence",
+        "deployment_evidence",
+        "later_complete_verification",
+        "matching_advisory"
+      ],
+      "source": "domain/POLICY.md",
+      "excerpt": "- INV-003: Verified remediation requires an exact affected occurrence, successful remediation deployment to the same environment, a later complete verification observation and matching advisory identity; missing, stale or conflicting evidence is not verified."
+    },
+    {
+      "id": "INV-004",
+      "conceptIds": [
+        "mitigation",
+        "risk-acceptance",
+        "verified-remediation"
+      ],
+      "actions": [
+        "report-remediated"
+      ],
+      "requirements": [
+        "not_mitigation_or_acceptance"
+      ],
+      "source": "domain/POLICY.md",
+      "excerpt": "- INV-004: A mitigation or an accepted risk is not verified remediation, and must remain distinguishable from an eliminated exposure."
+    },
+    {
+      "id": "INV-005",
+      "conceptIds": [
+        "advisory",
+        "exposure"
+      ],
+      "actions": [
+        "report-exposure-count"
+      ],
+      "requirements": [
+        "deduplicated_occurrence_ids"
+      ],
+      "source": "domain/POLICY.md",
+      "excerpt": "- INV-005: One advisory affecting multiple deployments creates multiple exposure occurrences; duplicate advisory aliases do not create additional vulnerabilities."
+    },
+    {
+      "id": "INV-006",
+      "conceptIds": [
+        "data-freshness",
+        "verification",
+        "advisory"
+      ],
+      "actions": [
+        "report-clean"
+      ],
+      "requirements": [
+        "complete_observation",
+        "fresh_observation"
+      ],
+      "source": "domain/POLICY.md",
+      "excerpt": "- INV-006: A scan result with no matches means no matches in the observed source and scope; failed, incomplete or stale retrieval must not be reported as clean."
+    },
+    {
+      "id": "INV-007",
+      "conceptIds": [
+        "verified-remediation"
+      ],
+      "actions": [
+        "promote-knowledge"
+      ],
+      "requirements": [
+        "reviewed_proposal"
+      ],
+      "source": "domain/POLICY.md",
+      "excerpt": "- INV-007: Proposed domain terms, alias changes and new rules are drafts until reviewed and committed. The runtime must not silently overwrite the canonical registry."
+    },
+    {
+      "id": "INV-008",
+      "conceptIds": [
+        "deployment",
+        "exposure"
+      ],
+      "actions": [
+        "resume-handoff"
+      ],
+      "requirements": [
+        "current_revision",
+        "confirmed_scope"
+      ],
+      "source": "domain/POLICY.md",
+      "excerpt": "- INV-008: A handoff must be reconciled if its knowledge revision changes; scope must be confirmed again, and review receipts and permissions cannot transfer."
+    },
+    {
+      "id": "INV-009",
+      "conceptIds": [
+        "sbom",
+        "component"
+      ],
+      "actions": [
+        "sync-intelligence"
+      ],
+      "requirements": [
+        "public_package_only"
+      ],
+      "source": "domain/POLICY.md",
+      "excerpt": "- INV-009: External advisory services receive only explicitly approved public package identifiers and versions, never application names, hostnames, internal inventory or private package identifiers."
+    }
+  ],
+  "evidenceRefs": [
+    "domain/POLICY.md",
+    "domain/registry.json"
+  ],
+  "policyReferences": [
+    "domain/POLICY.md"
+  ],
+  "gaps": [
+    {
+      "id": "gap-remediation-supersession",
+      "label": "Remediation Supersession",
+      "domainId": "application-security",
+      "evidenceRefs": [
+        "domain/POLICY.md"
+      ]
+    }
+  ],
+  "retired": []
+}
