@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the tested research alpha using the metadata below."
+title: "Semantic Harness"
+type: software
+authors:
+  - given-names: Masoud
+    family-names: Hariri
+version: "0.1.0-alpha.1"
+date-released: "2026-12-21"
+commit: "bf58e818dc815c7bdd522b060ba5bc6f67533e91"
+repository-code: "https://github.com/1masoudhariri/semantic-harness"
+url: "https://github.com/1masoudhariri/semantic-harness/releases/tag/v0.1.0-alpha.1"
+license: "Apache-2.0"
+keywords:
+  - context engineering
+  - agent harness engineering
+  - human-AI collaboration
+  - semantic guardrails
+  - domain knowledge
