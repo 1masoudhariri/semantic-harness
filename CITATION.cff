@@ -11,6 +11,7 @@ commit: "bf58e818dc815c7bdd522b060ba5bc6f67533e91"
 repository-code: "https://github.com/1masoudhariri/semantic-harness"
 url: "https://github.com/1masoudhariri/semantic-harness/releases/tag/v0.1.0-alpha.1"
 license: "Apache-2.0"
+doi: "10.5281/zenodo.25476638"
 keywords:
   - context engineering
   - agent harness engineering
