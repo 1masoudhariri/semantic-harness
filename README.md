@@ -89,10 +89,10 @@ Keep the development remote scoped to the intended independent repository. Confi
 
 ## Research paper and citation
 
-**Masoud Hariri.** *Semantic Harness: Domain-Aware Context Engineering for Agentic Software Development.* Research preprint, version 1.4 (December 21, 2026). A permanent paper DOI will be added once the preprint is archived.
+**Masoud Hariri.** *Semantic Harness: Domain-Aware Context Engineering for Agentic Software Development.* Research preprint, version 1.4 (December 21, 2026). [Read the open-access preprint (DOI: 10.5281/zenodo.25476736)](https://doi.org/10.5281/zenodo.25476736).
 
 - [Research alpha release v0.1.0-alpha.1](https://github.com/1masoudhariri/semantic-harness/releases/tag/v0.1.0-alpha.1), with source archives and release notes.
 - Tested reference commit: [`bf58e818dc815c7bdd522b060ba5bc6f67533e91`](https://github.com/1masoudhariri/semantic-harness/tree/bf58e818dc815c7bdd522b060ba5bc6f67533e91).
 - [Citation metadata](CITATION.cff) and [verification record](VERIFICATION.md). Use the repository’s **Cite this repository** control to cite the software.
 
-The 38 automated tests and live public vulnerability queries establish bounded implementation feasibility, not model-level accuracy improvements or production effectiveness. The comparative evaluation remains proposed. The illustrated interactive glossary UI is a design concept, not a shipped native Codex feature. The paper and software DOI links will be added after archival registration.
+The 38 automated tests and live public vulnerability queries establish bounded implementation feasibility, not model-level accuracy improvements or production effectiveness. The comparative evaluation remains proposed. The illustrated interactive glossary UI is a design concept, not a shipped native Codex feature. The released source archive is preserved on Zenodo: [Software DOI 10.5281/zenodo.25476638](https://doi.org/10.5281/zenodo.25476638).
